@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Ankita 💌</title>
+<style>
+:root{--bg1:#ffe3ef;--bg2:#ffc2d9;--card:#ffffffee;--ink:#7a1f4b;--pink:#ff4f8b;--pink2:#ff86b0;--soft:#fff0f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#3a1028;--bg2:#5a1a3d;--card:#2b0d1fee;--ink:#ffd3e4;--soft:#3d1429}}
+:root[data-theme="dark"]{--bg1:#3a1028;--bg2:#5a1a3d;--card:#2b0d1fee;--ink:#ffd3e4;--soft:#3d1429}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);overflow:hidden;display:flex;align-items:center;justify-content:center}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.h{position:absolute;bottom:-40px;animation:up linear forwards;opacity:.8}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.card{position:relative;z-index:2;width:min(92vw,400px);background:var(--card);border-radius:28px;padding:30px 22px;text-align:center;box-shadow:0 14px 40px rgba(255,79,139,.35);animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.big{font-size:64px;animation:beat 1.4s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+h1{font-size:28px;margin:8px 0 4px;font-family:Georgia,serif}
+p{font-size:17px;line-height:1.5;margin:10px 0}
+.btns{display:flex;flex-direction:column;gap:14px;margin-top:20px;align-items:center}
+button{font:inherit;font-size:18px;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--pink),var(--pink2));box-shadow:0 6px 16px rgba(255,79,139,.45);transition:transform .15s,font-size .3s,padding .3s;touch-action:manipulation}
+button:active{transform:scale(.93)}
+#yes{animation:wiggle 2s infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}10%{transform:rotate(-4deg)}20%{transform:rotate(4deg)}30%{transform:rotate(0)}}
+#no{background:var(--soft);color:var(--ink);box-shadow:0 4px 10px rgba(0,0,0,.15);transition:left .35s,top .35s,transform .15s}
+#no.run{position:fixed;z-index:5}
+.hide{display:none}
+.fade{animation:fade 1s both}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.love{font-size:34px;font-family:Georgia,serif;color:var(--pink);margin:6px 0;animation:beat 1.2s infinite}
+.names{font-size:19px;line-height:1.7}
+.names b{display:inline-block;animation:fade .8s both}
+.emo{font-size:26px;letter-spacing:4px;margin-top:10px}
+.mini{font-size:13px;opacity:.7;margin-top:14px}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+
+<div class="card" id="s1">
+  <div class="big">🥺</div>
+  <h1>Sorry my love</h1>
+  <p>I made something just for you…</p>
+  <div class="btns">
+    <button id="yes">It’s okay 💖</button>
+    <button id="no">No, I don’t forgive you 😭</button>
+  </div>
+  <div class="mini" id="hint"></div>
+</div>
+
+<div class="card hide" id="s2">
+  <div class="big">🫶</div>
+  <p id="sorry" style="font-size:19px"></p>
+  <button id="next" class="hide fade" style="margin-top:14px">Tap me 💌</button>
+</div>
+
+<div class="card hide" id="s3">
+  <div class="love fade">I love you 💖</div>
+  <p class="names" id="names"></p>
+  <div class="emo fade" style="animation-delay:3.2s">❤️💓💕💖💋💌</div>
+  <div class="mini fade" style="animation-delay:3.8s">Made with all my effort, only for you ✨</div>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var hearts=["💖","💕","💗","🌸","✨","🍍","💓"];
+function floatHeart(){
+  var e=document.createElement("div");e.className="h";
+  e.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.fontSize=(16+Math.random()*26)+"px";
+  e.style.animationDuration=(5+Math.random()*5)+"s";
+  $("hearts").appendChild(e);
+  setTimeout(function(){e.remove()},10500);
+}
+setInterval(floatHeart,350);
+
+var msgs=["Hehe, nice try 😝","Catch me if you can 🏃‍♂️","Pleaseee, just tap It’s okay 🥹","Aww don’t be mad, my princess 🥺","The other button is waiting for you 💕"];
+var tries=0,noBtn=$("no"),yes=$("yes");
+function dodge(e){
+  e.preventDefault();
+  tries++;
+  noBtn.classList.add("run");
+  var w=noBtn.offsetWidth,h=noBtn.offsetHeight;
+  noBtn.style.left=Math.max(8,Math.random()*(window.innerWidth-w-16))+"px";
+  noBtn.style.top=Math.max(8,Math.random()*(window.innerHeight-h-16))+"px";
+  var s=Math.max(.5,1-tries*.08);
+  noBtn.style.transform="scale("+s+")";
+  yes.style.fontSize=(18+tries*3)+"px";
+  yes.style.padding=(14+tries*2)+"px "+(26+tries*4)+"px";
+  $("hint").textContent=msgs[(tries-1)%msgs.length];
+  burst(["😭","🥺"]);
+}
+noBtn.addEventListener("pointerdown",dodge);
+noBtn.addEventListener("click",function(e){e.preventDefault()});
+noBtn.addEventListener("mouseenter",function(e){if(tries>0)dodge(e)});
+
+function burst(list){
+  for(var i=0;i<14;i++){
+    var e=document.createElement("div");e.className="h";
+    e.textContent=list[Math.floor(Math.random()*list.length)];
+    e.style.left=Math.random()*100+"vw";e.style.fontSize="28px";
+    e.style.animationDuration=(2+Math.random()*2)+"s";
+    $("hearts").appendChild(e);
+    setTimeout(function(x){x.remove()}.bind(null,e),4500);
+  }
+}
+function show(id){
+  ["s1","s2","s3"].forEach(function(x){$(x).classList.add("hide")});
+  $(id).classList.remove("hide");
+}
+function typeText(el,text,speed,done){
+  var i=0;el.textContent="";
+  var t=setInterval(function(){
+    el.textContent+=text[i++];
+    if(i>=text.length){clearInterval(t);if(done)done()}
+  },speed);
+}
+yes.addEventListener("click",function(){
+  noBtn.classList.add("hide");
+  show("s2");
+  burst(hearts);
+  typeText($("sorry"),"I’m sorry for making you sad, my princess. I never want to see you cry 🥹💗",55,function(){
+    $("next").classList.remove("hide");
+  });
+});
+$("next").addEventListener("click",function(){
+  show("s3");
+  burst(hearts);burst(hearts);
+  var words=["I love you","my pineapple 🍍","my princess 👑","my cuteee 🧸","my rasmalai 🍮","meri jaan 💞","meri bachi 🎀","meri or sirf meri pyari Ankita…."];
+  var box=$("names");box.innerHTML="";
+  words.forEach(function(w,i){
+    var b=document.createElement("b");
+    b.textContent=w+(i<words.length-1?" · ":"");
+    b.style.animationDelay=(0.4+i*0.4)+"s";
+    box.appendChild(b);
+  });
+  setInterval(function(){burst(["❤️","💕","💖"])},2500);
+});
+</script>
+</body>
+</html>
